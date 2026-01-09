@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>间接征收认定标准 - 交互式教学工具</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        /* 滑块区域 */
+        .sliders-section {
+            margin-bottom: 40px;
+        }
+
+        /* 左右分列容器 */
+        .main-content-wrapper {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+            align-items: flex-start;
+        }
+
+        .sliders-section {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        .typical-cases {
+            flex: 1;
+            margin-top: 0;
+            min-width: 0;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .main-content-wrapper {
+                flex-direction: column;
+            }
+        }
+
+        .slider-group {
+            margin-bottom: 30px;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .slider-label > span:first-child {
+            flex: 1;
+        }
+
+        .slider-label > div {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 5px;
+        }
+
+        .slider-label span {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .slider-value {
+            font-size: 20px;
+            font-weight: bold;
+            min-width: 60px;
+            text-align: right;
+        }
+
+        .slider-threshold {
+            font-size: 14px;
+            font-weight: bold;
+            padding: 4px 14px;
+            border-radius: 20px;
+            display: inline-block;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+
+        .slider {
+            width: 100%;
+            height: 10px;
+            border-radius: 5px;
+            background: #e0e0e0;
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .legal-status {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+            display: inline-block;
+        }
+
+        .legal-status.strong {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .legal-status.supporting {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .legal-status.highly-indicative {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .factors-note {
+            background: #f0f9ff;
+            border-left: 4px solid #0ea5e9;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+            font-size: 14px;
+            color: #0c4a6e;
+        }
+
+        .typical-cases {
+            margin-top: 40px;
+            padding: 25px;
+            background: #f8fafc;
+            border-radius: 15px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .typical-cases h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #1e293b;
+            text-align: center;
+        }
+
+        .case-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            border-left: 5px solid #3b82f6;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .case-item:nth-child(2) {
+            border-left-color: #10b981;
+        }
+
+        .case-item:nth-child(3) {
+            border-left-color: #f59e0b;
+        }
+
+        .case-item:nth-child(4) {
+            border-left-color: #ef4444;
+        }
+
+        .case-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #1e293b;
+        }
+
+        .case-condition {
+            font-size: 15px;
+            color: #475569;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .case-result {
+            font-size: 15px;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .case-example {
+            font-size: 13px;
+            color: #94a3b8;
+            font-style: italic;
+            margin-top: 8px;
+            padding-left: 15px;
+            border-left: 2px solid #e2e8f0;
+        }
+
+        /* 实质性 - 蓝色主题 */
+        .slider-group.substantial .slider-value {
+            color: #3b82f6;
+        }
+
+        .slider-group.substantial .slider-threshold {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .slider-group.substantial .slider-threshold.weak {
+            background: #bfdbfe;
+            color: #1e3a8a;
+        }
+
+        .slider-group.substantial .slider-threshold.medium {
+            background: #93c5fd;
+            color: #1e40af;
+        }
+
+        .slider-group.substantial .slider-threshold.strong {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .slider-group.substantial .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #3b82f6;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(59, 130, 246, 0.4);
+            transition: all 0.3s;
+        }
+
+        .slider-group.substantial .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            background: #2563eb;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.6);
+        }
+
+        .slider-group.substantial .slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #3b82f6;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 6px rgba(59, 130, 246, 0.4);
+            transition: all 0.3s;
+        }
+
+        .slider-group.substantial .slider::-moz-range-thumb:hover {
+            transform: scale(1.2);
+            background: #2563eb;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.6);
+        }
+
+        .slider-group.substantial .slider-description {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #666;
+            padding: 10px;
+            background: #eff6ff;
+            border-radius: 5px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .slider-group.substantial {
+            padding: 15px;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-radius: 10px;
+            border: 2px solid #bfdbfe;
+        }
+
+        /* 持续性 - 绿色主题 */
+        .slider-group.permanence .slider-value {
+            color: #10b981;
+        }
+
+        .slider-group.permanence .slider-threshold {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .slider-group.permanence .slider-threshold.temporary {
+            background: #a7f3d0;
+            color: #064e3b;
+        }
+
+        .slider-group.permanence .slider-threshold.longterm {
+            background: #10b981;
+            color: white;
+        }
+
+        .slider-group.permanence .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #10b981;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(16, 185, 129, 0.4);
+            transition: all 0.3s;
+        }
+
+        .slider-group.permanence .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            background: #059669;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.6);
+        }
+
+        .slider-group.permanence .slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #10b981;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 6px rgba(16, 185, 129, 0.4);
+            transition: all 0.3s;
+        }
+
+        .slider-group.permanence .slider::-moz-range-thumb:hover {
+            transform: scale(1.2);
+            background: #059669;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.6);
+        }
+
+        .slider-group.permanence .slider-description {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #666;
+            padding: 10px;
+            background: #ecfdf5;
+            border-radius: 5px;
+            border-left: 4px solid #10b981;
+        }
+
+        .slider-group.permanence {
+            padding: 15px;
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border-radius: 10px;
+            border: 2px solid #a7f3d0;
+        }
+
+        /* 控制权 - 橙色主题 */
+        .slider-group.control .slider-value {
+            color: #f59e0b;
+        }
+
+        .slider-group.control .slider-threshold {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .slider-group.control .slider-threshold.partial {
+            background: #fde68a;
+            color: #78350f;
+        }
+
+        .slider-group.control .slider-threshold.substantial {
+            background: #fcd34d;
+            color: #92400e;
+        }
+
+        .slider-group.control .slider-threshold.complete {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .slider-group.control .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #f59e0b;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(245, 158, 11, 0.4);
+            transition: all 0.3s;
+        }
+
+        .slider-group.control .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            background: #d97706;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.6);
+        }
+
+        .slider-group.control .slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #f59e0b;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 6px rgba(245, 158, 11, 0.4);
+            transition: all 0.3s;
+        }
+
+        .slider-group.control .slider::-moz-range-thumb:hover {
+            transform: scale(1.2);
+            background: #d97706;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.6);
+        }
+
+        .slider-group.control .slider-description {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #666;
+            padding: 10px;
+            background: #fffbeb;
+            border-radius: 5px;
+            border-left: 4px solid #f59e0b;
+        }
+
+        .slider-group.control {
+            padding: 15px;
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border-radius: 10px;
+            border: 2px solid #fde68a;
+        }
+
+        /* 结论框 */
+        .conclusion-box {
+            margin-top: 40px;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.5s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .conclusion-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .conclusion-text {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .conclusion-detail {
+            font-size: 16px;
+            margin-top: 15px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* 不同状态的结论框颜色 */
+        .conclusion-low {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #8b4513;
+        }
+
+        .conclusion-medium {
+            background: linear-gradient(135deg, #fff4e6 0%, #ffd89b 100%);
+            color: #b8860b;
+        }
+
+        .conclusion-high {
+            background: linear-gradient(135deg, #ffeef0 0%, #ff6b9d 100%);
+            color: #8b0000;
+        }
+
+        .conclusion-very-high {
+            background: linear-gradient(135deg, #ffcccc 0%, #ff0000 100%);
+            color: #ffffff;
+        }
+
+        /* 重置按钮 */
+        .reset-btn {
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .reset-btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>间接征收认定标准</h1>
+        </div>
+
+        <div class="content">
+            <!-- 因素说明 -->
+            <div class="factors-note">
+                <strong>重要提示：</strong>这三个要素是<strong>判断因素（factors）</strong>而非<strong>要件（requirements）</strong>。
+                投资仲裁实践中，仲裁庭往往会结合个案情况，进行综合评估。
+            </div>
+
+            <!-- 左右分列容器 -->
+            <div class="main-content-wrapper">
+                <!-- 滑块区域 -->
+                <div class="sliders-section">
+                    <!-- 实质性滑块 - 蓝色主题 -->
+                    <div class="slider-group substantial">
+                        <div class="slider-label">
+                            <span>
+                                标准I——投资经济价值的实质性剥夺
+                                <span class="legal-status strong">强重要因素</span>
+                            </span>
+                            <div style="text-align: right;">
+                                <span class="slider-value" id="substantialValue">50%</span>
+                                <div class="slider-threshold" id="substantialThreshold">中</div>
+                            </div>
+                        </div>
+                        <input type="range" min="0" max="100" value="50" class="slider" id="substantialSlider">
+                        <div class="slider-description">
+                            <strong>法律地位：强重要因素（Strong Important Factor）</strong><br>
+                            <strong>标准说明：</strong>征收必须达到对投资价值、使用或收益的"全部或近乎全部"剥夺。仅仅价值减少不足以构成征收，必须达到对投资价值、使用或收益的"全部或近乎全部"剥夺。<br>
+                            <strong>阈值：</strong>0-33为"弱"，34-66为"中"，67-100为"强"。
+                        </div>
+                    </div>
+
+                    <!-- 持续性滑块 - 绿色主题 -->
+                    <div class="slider-group permanence">
+                        <div class="slider-label">
+                            <span>
+                                标准II——损害行为永久或长期持续
+                                <span class="legal-status supporting">支撑/削弱因素</span>
+                            </span>
+                            <div style="text-align: right;">
+                                <span class="slider-value" id="permanenceValue">50%</span>
+                                <div class="slider-threshold" id="permanenceThreshold">长期持续</div>
+                            </div>
+                        </div>
+                        <input type="range" min="0" max="100" value="50" class="slider" id="permanenceSlider">
+                        <div class="slider-description">
+                            <strong>法律地位：支撑/削弱因素（Supporting/Weakening Factor）</strong><br>
+                            <strong>标准说明：</strong>征收必须具有永久性或持续相当长的一段时间。措施的持续时间是判断是否构成间接征收的重要考量因素。<br>
+                            <strong>阈值：</strong>0-49为"临时"，50-100为"长期持续"。长期持续可支撑征收认定，临时性可削弱认定。
+                        </div>
+                    </div>
+
+                    <!-- 控制权滑块 - 橙色主题 -->
+                    <div class="slider-group control">
+                        <div class="slider-label">
+                            <span>
+                                标准III——投资者的控制权丧失
+                                <span class="legal-status highly-indicative">高度指示性因素</span>
+                            </span>
+                            <div style="text-align: right;">
+                                <span class="slider-value" id="controlValue">50%</span>
+                                <div class="slider-threshold" id="controlThreshold">完全丧失</div>
+                            </div>
+                        </div>
+                        <input type="range" min="0" max="100" value="50" class="slider" id="controlSlider">
+                        <div class="slider-description">
+                            <strong>法律地位：高度指示性因素（Highly Indicative Factor）</strong><br>
+                            <strong>标准说明：</strong>征收存在剥夺决策权、分红权或行使股东基本权利的途径。控制权的丧失是判断间接征收的强烈指标。<br>
+                            <strong>阈值：</strong>0-49为"部分丧失"，50-100为"完全丧失"。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 典型情形说明 -->
+                <div class="typical-cases">
+                    <h3>现实中的三种典型组合</h3>
+                    
+                    <div class="case-item">
+                        <div class="case-title">情形 1️⃣：经济损失极大 + 长期/永久</div>
+                        <div class="case-condition">条件：经济损失极大 + 长期/永久持续</div>
+                        <div class="case-result">➡️ 即使没有形式上的"控制剥夺"，也可能构成征收</div>
+                        <div class="case-example">例：长期禁令使投资失去主要用途</div>
+                    </div>
+
+                    <div class="case-item">
+                        <div class="case-title">情形 2️⃣：未完全剥夺经济价值 + 但实质性丧失控制（非常重要）</div>
+                        <div class="case-condition">条件：未完全剥夺经济价值 + 但实质性丧失控制</div>
+                        <div class="case-result">➡️ 仍可能构成间接征收</div>
+                        <div class="case-example">例：投资者还拿钱，但无法经营、决策、退出</div>
+                    </div>
+
+                    <div class="case-item">
+                        <div class="case-title">情形 3️⃣：损失较小 + 措施短暂 + 控制仍在</div>
+                        <div class="case-condition">条件：损失较小 + 措施短暂 + 控制仍在</div>
+                        <div class="case-result">➡️ 通常不构成征收，更接近合法监管（police powers）</div>
+                        <div class="case-example">例：临时性监管措施，投资者仍保持对投资的控制</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 动态结论框 -->
+            <div class="conclusion-box" id="conclusionBox">
+                <div class="conclusion-title">认定结论</div>
+                <div class="conclusion-text" id="conclusionText">可能不构成间接征收</div>
+                <div class="conclusion-detail" id="conclusionDetail">
+                    根据当前设置的三个因素，可能不构成间接征收。建议进一步分析具体案情。
+                </div>
+            </div>
+
+            <!-- 重置按钮 -->
+            <div style="text-align: center;">
+                <button class="reset-btn" onclick="resetSliders()">重置所有滑块</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 获取所有滑块和显示元素
+        const substantialSlider = document.getElementById('substantialSlider');
+        const permanenceSlider = document.getElementById('permanenceSlider');
+        const controlSlider = document.getElementById('controlSlider');
+        
+        const substantialValue = document.getElementById('substantialValue');
+        const permanenceValue = document.getElementById('permanenceValue');
+        const controlValue = document.getElementById('controlValue');
+        
+        const substantialThreshold = document.getElementById('substantialThreshold');
+        const permanenceThreshold = document.getElementById('permanenceThreshold');
+        const controlThreshold = document.getElementById('controlThreshold');
+        
+        const conclusionBox = document.getElementById('conclusionBox');
+        const conclusionText = document.getElementById('conclusionText');
+        const conclusionDetail = document.getElementById('conclusionDetail');
+
+        // 获取标准I的阈值
+        function getSubstantialThreshold(value) {
+            if (value <= 33) {
+                return { text: '弱', class: 'weak' };
+            } else if (value <= 66) {
+                return { text: '中', class: 'medium' };
+            } else {
+                return { text: '强', class: 'strong' };
+            }
+        }
+
+        // 获取标准II的阈值
+        function getPermanenceThreshold(value) {
+            if (value < 50) {
+                return { text: '临时', class: 'temporary' };
+            } else {
+                return { text: '长期持续', class: 'longterm' };
+            }
+        }
+
+        // 获取标准III的阈值
+        function getControlThreshold(value) {
+            if (value < 50) {
+                return { text: '部分丧失', class: 'partial' };
+            } else {
+                return { text: '完全丧失', class: 'complete' };
+            }
+        }
+
+        // 更新滑块值显示和阈值
+        function updateSliderValue(slider, valueElement, thresholdElement, thresholdFunc) {
+            const value = parseInt(slider.value);
+            valueElement.textContent = value + '%';
+            
+            const threshold = thresholdFunc(value);
+            thresholdElement.textContent = threshold.text;
+            thresholdElement.className = 'slider-threshold ' + threshold.class;
+            
+            updateConclusion();
+        }
+
+        // 计算结论（基于三种典型情形的综合判断）
+        function updateConclusion() {
+            const substantial = parseInt(substantialSlider.value);
+            const permanence = parseInt(permanenceSlider.value);
+            const control = parseInt(controlSlider.value);
+            
+            // 判断各因素的程度
+            const economicImpactHigh = substantial >= 67; // 经济损失极大（强）
+            const economicImpactMedium = substantial >= 34 && substantial < 67; // 中等
+            const economicImpactLow = substantial < 34; // 损失较小（弱）
+            
+            const durationLong = permanence >= 50; // 长期/永久
+            const durationShort = permanence < 50; // 临时
+            
+            const controlLost = control >= 50; // 控制权丧失
+            const controlMaintained = control < 50; // 控制仍在
+            
+            let conclusion, detail, className, caseType;
+            
+            // 情形 1️⃣：经济损失极大 + 长期/永久 → 即使没有控制剥夺，也可能构成
+            if (economicImpactHigh && durationLong) {
+                conclusion = '可能构成间接征收';
+                if (controlLost) {
+                    detail = '【情形1】经济损失极大 + 长期/永久持续 + 控制权丧失。三个因素均指向征收认定，该措施很可能构成间接征收。';
+                    caseType = '情形1（完整）';
+                } else {
+                    detail = '【情形1】经济损失极大 + 长期/永久持续，即使没有形式上的"控制剥夺"，也可能构成间接征收。例如：长期禁令使投资失去主要用途。';
+                    caseType = '情形1';
+                }
+                className = 'conclusion-very-high';
+            }
+            // 情形 2️⃣：未完全剥夺经济价值 + 但实质性丧失控制 → 仍可能构成（非常重要）
+            else if (controlLost && (economicImpactMedium || economicImpactHigh)) {
+                conclusion = '可能构成间接征收';
+                detail = '【情形2】（非常重要）未完全剥夺经济价值 + 但实质性丧失控制。即使经济价值未完全剥夺，控制权的实质性丧失仍可能构成间接征收。例如：投资者还拿钱，但无法经营、决策、退出。';
+                caseType = '情形2';
+                className = 'conclusion-high';
+            }
+            // 情形 3️⃣：损失较小 + 措施短暂 + 控制仍在 → 通常不构成
+            else if (economicImpactLow && durationShort && controlMaintained) {
+                conclusion = '可能不构成间接征收';
+                detail = '【情形3】损失较小 + 措施短暂 + 控制仍在。该组合通常不构成征收，更接近合法监管（police powers）。例如：临时性监管措施，投资者仍保持对投资的控制。';
+                caseType = '情形3';
+                className = 'conclusion-low';
+            }
+            // 其他组合情况
+            else {
+                // 如果经济影响高但持续时间短
+                if (economicImpactHigh && durationShort) {
+                    conclusion = '可能不构成间接征收';
+                    detail = '虽然经济损失较大，但措施持续时间较短，且控制权' + (controlMaintained ? '仍在' : '已丧失') + '。需要综合评估，但临时性措施通常不构成间接征收。';
+                    className = 'conclusion-medium';
+                }
+                // 如果只有控制权丧失，但经济影响和持续时间都不足
+                else if (controlLost && (economicImpactLow || durationShort)) {
+                    conclusion = '需要进一步分析';
+                    detail = '控制权已丧失，但经济影响' + (economicImpactLow ? '较小' : '中等') + '，持续时间' + (durationShort ? '较短' : '较长') + '。需要结合具体案情综合判断，可能构成间接征收，也可能属于合法监管。';
+                    className = 'conclusion-medium';
+                }
+                // 其他情况
+                else {
+                    conclusion = '需要进一步分析';
+                    detail = '当前组合不符合三种典型情形。需要综合评估各因素：经济影响' + (economicImpactHigh ? '极大' : economicImpactMedium ? '中等' : '较小') + 
+                             '，持续时间' + (durationLong ? '长期/永久' : '临时') + 
+                             '，控制权' + (controlLost ? '已丧失' : '仍在') + '。建议结合具体案情和投资条约规定进行判断。';
+                    className = 'conclusion-medium';
+                }
+            }
+            
+            // 更新结论框
+            conclusionText.textContent = conclusion;
+            conclusionDetail.textContent = detail;
+            
+            // 更新样式类
+            conclusionBox.className = 'conclusion-box ' + className;
+        }
+
+        // 重置所有滑块
+        function resetSliders() {
+            substantialSlider.value = 50;
+            permanenceSlider.value = 50;
+            controlSlider.value = 50;
+            updateSliderValue(substantialSlider, substantialValue, substantialThreshold, getSubstantialThreshold);
+            updateSliderValue(permanenceSlider, permanenceValue, permanenceThreshold, getPermanenceThreshold);
+            updateSliderValue(controlSlider, controlValue, controlThreshold, getControlThreshold);
+        }
+
+        // 绑定滑块事件
+        substantialSlider.addEventListener('input', () => 
+            updateSliderValue(substantialSlider, substantialValue, substantialThreshold, getSubstantialThreshold));
+        permanenceSlider.addEventListener('input', () => 
+            updateSliderValue(permanenceSlider, permanenceValue, permanenceThreshold, getPermanenceThreshold));
+        controlSlider.addEventListener('input', () => 
+            updateSliderValue(controlSlider, controlValue, controlThreshold, getControlThreshold));
+
+        // 初始化
+        updateSliderValue(substantialSlider, substantialValue, substantialThreshold, getSubstantialThreshold);
+        updateSliderValue(permanenceSlider, permanenceValue, permanenceThreshold, getPermanenceThreshold);
+        updateSliderValue(controlSlider, controlValue, controlThreshold, getControlThreshold);
+        updateConclusion();
+    </script>
+</body>
+</html>
